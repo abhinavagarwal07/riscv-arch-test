@@ -1018,7 +1018,12 @@ normative_rule_definitions:
   # EMUL=(EEW/SEW)*LMUL.
   - name: vector_ls_indexed_op
     coverpoint:
-      ["Vls16_vloxei16_v_cg/cp_vs2", "Vls16_vloxei16_v_cg/cp_vs2_edges_ls"]
+      [
+        "Vls16_vloxei16_v_cg/cp_vs2",
+        "Vls16_vloxei16_v_cg/cp_vs2_edges_ls",
+        "Zve32x_{vsuxei32,vsoxei32}_v_sew{8,16,32}_cg/cp_custom_ls_indexed_wraparound_eew32",
+        "Zve64x_{vsuxei64,vsoxei64}_v_sew{8,16,32,64}_cg/cp_custom_ls_indexed_wraparound_eew64",
+      ]
 
   # Indexed operations use the explicit EEW encoding in the instruction to set the
   # size of the indices used, and use SEW/LMUL to specify the data width.
@@ -1289,7 +1294,12 @@ normative_rule_definitions:
   # segment is located at an address given by adding the scalar base address in the
   # rs1 field to byte offsets in vector register vs2.
   - name: vector_ls_seg_indexed_op
-    coverpoint: ["Vls16_vloxseg2ei8_v_cg/cp_vs2"]
+    coverpoint:
+      [
+        "Vls16_vloxseg2ei8_v_cg/cp_vs2",
+        "Zve32x_{vluxseg2ei32,vloxseg2ei32,vsuxseg2ei32,vsoxseg2ei32}_v_sew{8,16,32}_cg/cp_custom_ls_indexed_wraparound_eew32",
+        "Zve64x_{vluxseg2ei64,vloxseg2ei64,vsuxseg2ei64,vsoxseg2ei64}_v_sew{8,16,32,64}_cg/cp_custom_ls_indexed_wraparound_eew64",
+      ]
 
   # The data vector register group has EEW=SEW, EMUL=LMUL, while the index vector register
   # group has EEW encoded in the instruction with EMUL=(EEW/SEW)*LMUL.

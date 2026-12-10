@@ -9,7 +9,7 @@ import itertools
 import math
 import re
 
-from testgen.asm.helpers import write_sigupd
+from testgen.asm.helpers import check_store_target, fill_store_target, write_sigupd
 from testgen.constants import VLEN_MAX
 from testgen.coverpoints.registry import add_coverpoint_generator
 from testgen.coverpoints.vector.helpers import extract_coverpoint_sews
@@ -177,6 +177,72 @@ def make_cp_custom_ls_indexed_truncated(
         test_chunks.append(tc)
 
     return test_chunks
+
+
+@add_coverpoint_generator("cp_custom_ls_indexed_wraparound")
+def make_cp_custom_ls_indexed_wraparound(
+    instr_name: str, instr_type: str, coverpoint: str, test_data: TestData
+) -> list[TestChunk]:
+    """Add an XLEN-wide unsigned index to a base so the effective address wraps."""
+    info = parse_vector_instruction_info(instr_name, instr_type)
+    index_eew = info.index_eew
+    assert index_eew is not None, f"An indexed instruction is required for {coverpoint}"
+    if index_eew != test_data.xlen:
+        return []
+
+    sews, coverpoint = extract_coverpoint_sews(coverpoint)
+    is_store = "store" in get_instruction_type_config(instr_type).instruction_class
+    # Include the fields at both scratch and scratch + 16 in store readback.
+    store_check_bytes = 32
+    chunks = []
+    for sew in sews:
+        base, temp = test_data.int_regs.get_registers(2, exclude_regs=[0])
+        index = test_data.vec_regs.get_register(lmul=index_eew // sew)
+        data = test_data.vec_regs.get_register(segments=info.segments)
+        chunk = test_data.begin_test_chunk()
+        label = test_data.add_testcase(f"carry_sew{sew}", coverpoint)
+        chunk.code.extend(
+            [
+                f"# (scratch + 16) + (2^XLEN - 16) wraps to scratch, SEW={sew}.",
+                f"LA(x{base}, scratch)",
+                f"vsetivli x0, 1, e{index_eew}, m1, tu, mu",
+                f"vmv.v.i v{index}, -16",
+                f"vsetivli x0, 1, e{sew}, m1, tu, mu",
+            ]
+        )
+        if is_store:
+            chunk.code.extend(fill_store_target(base, temp, test_data, area_bytes=store_check_bytes))
+            chunk.code.extend(f"vmv.v.i v{data + field}, {-7 - field}" for field in range(info.segments))
+        else:
+            size = sew // 8
+            scalar_store = {8: "sb", 16: "sh", 32: "sw", 64: "sd"}[sew]
+            for field in range(info.segments):
+                chunk.code.extend(
+                    [
+                        f"LI(x{temp}, {25 + field})",
+                        f"{scalar_store} x{temp}, {field * size}(x{base})",
+                        f"vmv.v.i v{data + field}, -1",
+                    ]
+                )
+        chunk.code.extend(
+            [
+                f"addi x{base}, x{base}, 16",
+                label,
+                f"{instr_name} v{data}, (x{base}), v{index}",
+            ]
+        )
+        if is_store:
+            chunk.code.append(f"LA(x{base}, scratch)")
+            chunk.code.extend(check_store_target(base, temp, test_data, area_bytes=store_check_bytes))
+        else:
+            for field in range(info.segments):
+                chunk.code.append(f"vmv.x.s x{temp}, v{data + field}")
+                chunk.code.append(write_sigupd(temp, test_data))
+        chunks.append(test_data.end_test_chunk())
+        test_data.vec_regs.return_registers([index, data])
+        test_data.int_regs.return_registers([base, temp])
+
+    return chunks
 
 
 @add_coverpoint_generator("cp_custom_indexed_overlap")
