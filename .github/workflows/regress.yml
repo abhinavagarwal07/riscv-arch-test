@@ -71,7 +71,7 @@ jobs:
 
       # Generated tests (e.g. priv) are not checked in but count toward the
       # suite weights used for shard bin-packing, so generate them first.
-      # Each simulator's ci.yaml exclude_extensions decides what CI skips.
+      # Each simulator's ci.yaml defines shared and per-config exclusions.
       - name: Generate tests
         run: make tests --jobs "$(nproc)"
 
