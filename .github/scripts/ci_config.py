@@ -26,9 +26,10 @@ so generated (not checked-in) tests exist and are weighted correctly.
 
 Usage:
     .github/scripts/ci_config.py    # JSON matrix for GitHub Actions
-    .github/scripts/ci_config.py --exclusions config/qemu/ci.yaml
-        # that ci.yaml's exclude_extensions as one comma-separated string, e.g. for
-        # make EXCLUDE_EXTENSIONS="$(.github/scripts/ci_config.py --exclusions config/qemu/ci.yaml)"
+    .github/scripts/ci_config.py --exclusions config/qemu/ci.yaml [qemu-rv64-max]
+        # Comma-separated exclusions for EXCLUDE_EXTENSIONS. Omit the config name
+        # for the shared simulator exclusions. A warning goes to stderr when
+        # per-config exclusions exist and no config name was supplied.
 """
 
 import hashlib
@@ -66,7 +67,7 @@ def _selected_suite_weights(config_file: Path, exclude: str, workdir: Path) -> t
 
     The cache key includes ``exclude`` because ACT applies exclusions before
     test selection; the same config can legitimately produce different
-    suite weights when simulator-level exclusions differ. The selected test
+    suite weights when its effective exclusions differ. The selected test
     set is small enough that per-file ``stat`` calls are cheap, and this
     keeps the weighting tied exactly to ACT's selected tests.
     """
@@ -124,18 +125,46 @@ def load_simulator_ci_yaml(ci_yaml_path: Path) -> dict:
     return data if data else {}
 
 
-def exclude_extensions_string(sim_config: Mapping, ci_yaml_path: Path) -> str:
-    """Return a ci.yaml's exclude_extensions list as the comma-separated string that EXCLUDE_EXTENSIONS takes."""
-    value = sim_config.get("exclude_extensions") or []
+def _parse_exclusions(
+    value: object, ci_yaml_path: Path, field: str, *, allow_internal_whitespace: bool = False
+) -> list[str]:
     if isinstance(value, str) or not isinstance(value, Sequence):
         raise TypeError(
-            f"{ci_yaml_path}: 'exclude_extensions' must be a YAML list with one entry per line, "
-            f"got {type(value).__name__}"
+            f"{ci_yaml_path}: '{field}' must be a YAML list with one entry per line, got {type(value).__name__}"
         )
-    for extension in value:
-        if not isinstance(extension, str) or not extension.strip() or "," in extension:
-            raise TypeError(f"{ci_yaml_path}: each 'exclude_extensions' entry must be one name, got {extension!r}")
-    return ",".join(extension.strip() for extension in value)
+    exclusions: list[str] = []
+    for entry in value:
+        if (
+            not isinstance(entry, str)
+            or not entry.strip()
+            or "," in entry
+            or (not allow_internal_whitespace and len(entry.split()) != 1)
+        ):
+            raise TypeError(f"{ci_yaml_path}: each '{field}' entry must be one name, got {entry!r}")
+        exclusions.append(entry.strip())
+    return exclusions
+
+
+def _effective_exclusions(
+    sim_config: Mapping, ci_yaml_path: Path, config_names: set[str]
+) -> tuple[str, dict[str, str], bool]:
+    """Return the shared and combined exclusions and whether scoped entries exist."""
+    shared = _parse_exclusions(
+        sim_config.get("exclude_extensions") or [], ci_yaml_path, "exclude_extensions", allow_internal_whitespace=True
+    )
+    per_config = sim_config.get("config_exclude_extensions")
+    if per_config is None or per_config == []:
+        per_config = {}
+    if not isinstance(per_config, Mapping):
+        raise TypeError(f"{ci_yaml_path}: 'config_exclude_extensions' must be a mapping of config name to exclusions")
+
+    combined = dict.fromkeys(config_names, ",".join(dict.fromkeys(shared)))
+    for name, value in per_config.items():
+        if not isinstance(name, str) or name not in config_names:
+            raise ValueError(f"{ci_yaml_path}: 'config_exclude_extensions' names unknown config {name!r}")
+        extra = _parse_exclusions([] if value is None else value, ci_yaml_path, f"config_exclude_extensions[{name}]")
+        combined[name] = ",".join(dict.fromkeys([*shared, *extra]))
+    return ",".join(shared), combined, any(per_config.values())
 
 
 def file_hash(path: Path) -> str:
@@ -147,7 +176,7 @@ def _warm_udb_outputs(config_dir: Path, workdir: Path) -> None:
     """Generate UDB outputs for every CI-enabled config in one parallel pass.
 
     UDB resolution dominates discovery time and is independent of the
-    per-simulator exclusion lists, so prepare all configs up front with full
+    exclusion lists, so prepare all configs up front with full
     parallelism. The per-config selection calls in ``_selected_suite_weights``
     then skip the UDB work via the build cache. The empty test dict makes the
     selection part of this warm-up call a no-op.
@@ -187,7 +216,9 @@ def discover_configs(config_dir: Path, workdir: Path | None = None) -> list[dict
             continue
 
         # Extract settings from ci.yaml
-        exclude_extensions = exclude_extensions_string(sim_config, sim_ci_yaml)
+        run_commands = sorted(sim_dir.rglob("*/run_cmd.txt"))
+        config_names = {path.parent.name for path in run_commands}
+        _, config_exclusions, _ = _effective_exclusions(sim_config, sim_ci_yaml, config_names)
         install_script = sim_config.get("install_script", "")
         apt_packages = sim_config.get("apt_packages", "")
         setup_script = sim_config.get("setup_script", "")
@@ -230,7 +261,7 @@ def discover_configs(config_dir: Path, workdir: Path | None = None) -> list[dict
                 cache_key = f"{sim_name}-{file_hash(script_path)}"
 
         # Find all configs with run_cmd.txt
-        for run_cmd_file in sorted(sim_dir.rglob("*/run_cmd.txt")):
+        for run_cmd_file in run_commands:
             config_name = run_cmd_file.parent.name
 
             # Skip disabled configs
@@ -244,6 +275,7 @@ def discover_configs(config_dir: Path, workdir: Path | None = None) -> list[dict
             if shards < 1:
                 raise ValueError(f"{sim_ci_yaml}: 'config_shards[{config_name}]' must be >= 1, got {shards}")
 
+            exclude_extensions = config_exclusions[config_name]
             suite_weights = _selected_suite_weights(config_file, exclude_extensions, workdir)
             shard_lists = _shard_assignments(suite_weights, shards)
 
@@ -273,12 +305,27 @@ def discover_configs(config_dir: Path, workdir: Path | None = None) -> list[dict
 
 
 def main() -> int:
-    if len(sys.argv) == 3 and sys.argv[1] == "--exclusions":
+    if len(sys.argv) in (3, 4) and sys.argv[1] == "--exclusions":
         ci_yaml_path = Path(sys.argv[2])
-        print(exclude_extensions_string(load_simulator_ci_yaml(ci_yaml_path), ci_yaml_path))
+        config_name = sys.argv[3] if len(sys.argv) == 4 else None
+        config_names = {path.parent.name for path in ci_yaml_path.parent.rglob("*/run_cmd.txt")}
+        try:
+            sim_config = load_simulator_ci_yaml(ci_yaml_path)
+            shared, per_config, has_per_config = _effective_exclusions(sim_config, ci_yaml_path, config_names)
+            if config_name is not None and config_name not in config_names:
+                raise ValueError(f"{ci_yaml_path}: unknown config {config_name!r}")
+        except (TypeError, ValueError) as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 1
+        if config_name is None and has_per_config:
+            print(
+                f"Warning: {ci_yaml_path} has per-config exclusions. Pass a config name to include them.",
+                file=sys.stderr,
+            )
+        print(shared if config_name is None else per_config[config_name])
         return 0
     if len(sys.argv) != 1:
-        print(f"Usage: {sys.argv[0]} [--exclusions <ci.yaml>]", file=sys.stderr)
+        print(f"Usage: {sys.argv[0]} [--exclusions <ci.yaml> [<config-name>]]", file=sys.stderr)
         return 1
 
     config_dir = Path("config")
