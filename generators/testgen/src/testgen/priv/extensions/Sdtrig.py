@@ -2663,6 +2663,52 @@ def _generate_mcontrol6_tests(test_data: TestData, mode: str) -> list[TestChunk]
         lines.extend(_close_gates(gates))
 
     ######################################
+    coverpoint = "cp_mcontrol6_load_store_adr_byte"
+    ######################################
+    lines = test_data.new_test_chunk(chunks, coverpoint.removeprefix("cp_")).code
+    lines.extend(_global_ie(mode, True))
+    lines.append(comment_banner(coverpoint, "A byte load or store at tdata2 + 1 must miss an equal-address trigger"))
+    # Ignore mcontrol6 status bits uncertain, hit1, and hit0 when checking the programmed value.
+    status_bits = (1 << 26) | (1 << 25) | (1 << 22)
+    lines.append("#ifdef UDB_TDATA2_IMPLEMENTED")
+    for trig_num in TRIGGERS:
+        gates = _mcontrol6_gates(trig_num, mode)
+        lines.extend([*gates, *_select_trigger(temp_reg, trig_num, mode)])
+        for instr, xsl in (("lb", 0b001), ("sb", 0b010)):
+            xsl_gates = _xsl_ifdefs(xsl)
+            lines.extend(xsl_gates)
+            binname = f"trig_num_{trig_num}_{instr}"
+            lines.extend(
+                [
+                    _add_tc(test_data, binname, coverpoint, covergroup),
+                    f"LA(x{addr_reg}, scratch)",
+                    *_config_mcontrol6(temp_reg, trig_num, "scratch", mode, xsl=xsl),
+                    _csr_access(f"csrr x{sp_reg}, tdata1", mode),
+                    f"xor x{sp_reg}, x{sp_reg}, x{temp_reg} # compare with the requested tdata1",
+                    f"LI(x{temp_reg}, {~status_bits})",
+                    f"and x{sp_reg}, x{sp_reg}, x{temp_reg}",
+                    _csr_access(f"csrr x{temp_reg}, tdata2", mode),
+                    _csr_access(f"csrr x{data_reg}, tselect", mode),
+                    f"xori x{data_reg}, x{data_reg}, {trig_num}",
+                    f"or x{sp_reg}, x{sp_reg}, x{data_reg}",
+                    f"xor x{temp_reg}, x{temp_reg}, x{addr_reg} # compare tdata2 with scratch",
+                    f"or x{sp_reg}, x{sp_reg}, x{temp_reg}",
+                    f"seqz x{sp_reg}, x{sp_reg} # 1 if all three settings were accepted",
+                    f"beqz x{sp_reg}, 1f",
+                    f"LI(x{data_reg}, 0x5a)",
+                    f"{instr} x{data_reg}, 1(x{addr_reg})",
+                    "nop # allow an immediate-after breakpoint to be observed",
+                    "1:",
+                    *_disable_trigger(mode),
+                    write_sigupd(sp_reg, test_data),
+                    *_sign_trap_count(temp_reg, test_data),
+                ]
+            )
+            lines.extend(_close_gates(xsl_gates))
+        lines.extend(_close_gates(gates))
+    lines.append("#endif // UDB_TDATA2_IMPLEMENTED")
+
+    ######################################
     coverpoint = "cp_mcontrol6_execute_data"
     ######################################
     lines = test_data.new_test_chunk(chunks, coverpoint.removeprefix("cp_")).code

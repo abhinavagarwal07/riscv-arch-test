@@ -217,6 +217,17 @@ lw_sw: coverpoint ins.current.insn {
     wildcard bins sw = {SW};
     wildcard bins lw = {LW};
 }
+`ifdef SDTRIG_BYTE_ADDRESS_ACCESS
+load_store_adjacent_byte: coverpoint ins.current.insn iff (ins.current.eff_addr - ins.current.csr[CSR_TDATA2] == 1) {
+    type_option.weight = 0;
+    `ifdef UDB_SDTRIG_MCONTROL6_LOAD_WRITABLE
+        wildcard bins lb = {LB} iff (ins.current.csr[CSR_TDATA1][2:0] == 3'b001);
+    `endif
+    `ifdef UDB_SDTRIG_MCONTROL6_STORE_WRITABLE
+        wildcard bins sb = {SB} iff (ins.current.csr[CSR_TDATA1][2:0] == 3'b010);
+    `endif
+}
+`endif
 // XLEN-wide load and store, for select = data matches with size = 0 (any)
 load_store_xlen: coverpoint ins.current.insn {
     type_option.weight = 0;

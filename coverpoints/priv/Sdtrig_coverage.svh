@@ -466,6 +466,9 @@ covergroup Sdtrig_Sm_mcontrol6_cg with function sample(ins_t ins);
     `ifdef UDB_SDTRIG_M_WRITABLE
         cp_mcontrol6_execute_adr:     cross priv_mode_m, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_m_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, exec_adr_target;                                                             // NTRIG * 8 xsl * 2 tdata2
         cp_mcontrol6_load_store_adr:  cross priv_mode_m, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_m_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, tdata2_ls_adr, store_offset, lw_sw;                                    // NTRIG * 8 xsl * 3 tdata2 * 2 offsets * 2 instrs
+    `ifdef SDTRIG_BYTE_ADDRESS_ACCESS
+        cp_mcontrol6_load_store_adr_byte: cross priv_mode_m, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_m_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, load_store_adjacent_byte; // NTRIG * up to 2 supported access types
+    `endif
     `ifdef SDTRIG_EXEC_ADR_SIZE
     `ifdef UDB_SDTRIG_MCONTROL6_EXECUTE_WRITABLE
         cp_mcontrol6_execute_adr_size: cross priv_mode_m, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_m_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_select_adr, tdata1_execute_on, exec_adr_size_case; // NTRIG * legal (size, instruction) pairs (up to 8)
@@ -855,6 +858,9 @@ covergroup Sdtrig_S_mcontrol6_cg with function sample(ins_t ins);
     `ifdef UDB_SDTRIG_S_WRITABLE
         cp_mcontrol6_execute_adr:     cross exec_mode_s, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_s_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, exec_adr_target;                                                             // NTRIG * 8 xsl * 2 tdata2
         cp_mcontrol6_load_store_adr:  cross exec_mode_s, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_s_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, tdata2_ls_adr, store_offset, lw_sw;                                    // NTRIG * 8 xsl * 3 tdata2 * 2 offsets * 2 instrs
+    `ifdef SDTRIG_BYTE_ADDRESS_ACCESS
+        cp_mcontrol6_load_store_adr_byte: cross exec_mode_s, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_s_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, load_store_adjacent_byte; // NTRIG * up to 2 supported access types
+    `endif
     `ifdef SDTRIG_EXEC_ADR_SIZE
     `ifdef UDB_SDTRIG_MCONTROL6_EXECUTE_WRITABLE
         cp_mcontrol6_execute_adr_size: cross exec_mode_s, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_s_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_select_adr, tdata1_execute_on, exec_adr_size_case; // NTRIG * legal (size, instruction) pairs (up to 8)
@@ -1183,6 +1189,9 @@ covergroup Sdtrig_U_mcontrol6_cg with function sample(ins_t ins);
     `ifdef UDB_SDTRIG_U_WRITABLE
         cp_mcontrol6_execute_adr:     cross exec_mode_u, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_u_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, exec_adr_target;                                                             // NTRIG * 8 xsl * 2 tdata2
         cp_mcontrol6_load_store_adr:  cross exec_mode_u, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_u_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, tdata1_xsl, tdata2_ls_adr, store_offset, lw_sw;                                    // NTRIG * 8 xsl * 3 tdata2 * 2 offsets * 2 instrs
+    `ifdef SDTRIG_BYTE_ADDRESS_ACCESS
+        cp_mcontrol6_load_store_adr_byte: cross exec_mode_u, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_u_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_size_any, tdata1_select_adr, load_store_adjacent_byte; // NTRIG * up to 2 supported access types
+    `endif
     `ifdef SDTRIG_EXEC_ADR_SIZE
     `ifdef UDB_SDTRIG_MCONTROL6_EXECUTE_WRITABLE
         cp_mcontrol6_execute_adr_size: cross exec_mode_u, triggernum_mcontrol6, tdata1_type_mcontrol6, tdata1_u_on, tdata1_chain_disabled, tdata1_match_equal, tdata1_select_adr, tdata1_execute_on, exec_adr_size_case; // NTRIG * legal (size, instruction) pairs (up to 8)
