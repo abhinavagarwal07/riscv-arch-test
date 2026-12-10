@@ -464,9 +464,36 @@ class CONVERSION_EDGES:
 
     sign_extended: ClassVar[frozenset[str]] = frozenset({"W_S", "W_D", "W_H"})
 
+    # Adjacent representable values for the rounding-mode crosses.
+    tie_neighbors: ClassVar[dict[str, tuple[int, ...]]] = {
+        "S_I": (
+            0xBEFFFFFF,  # immediately above -0.5
+            0xBF000001,  # immediately below -0.5
+            0x401FFFFF,  # immediately below 2.5
+            0x40200001,  # immediately above 2.5
+        ),
+        "D_I": (
+            0xBFDFFFFFFFFFFFFF,  # immediately above -0.5
+            0xBFE0000000000001,  # immediately below -0.5
+            0x41DFFFFFFFDFFFFF,  # immediately below 2^31 - 0.5
+            0x41DFFFFFFFE00001,  # immediately above 2^31 - 0.5
+            0xC1E0000000100001,  # immediately below -2^31 - 0.5
+            0xC1E00000000FFFFF,  # immediately above -2^31 - 0.5
+            0x41EFFFFFFFEFFFFF,  # immediately below 2^32 - 0.5
+            0x41EFFFFFFFF00001,  # immediately above 2^32 - 0.5
+            0x4003FFFFFFFFFFFF,  # immediately below 2.5
+            0x4004000000000001,  # immediately above 2.5
+        ),
+        "H_I": (
+            0xB7FF,  # immediately above -0.5
+            0xB801,  # immediately below -0.5
+            0x40FF,  # immediately below 2.5
+            0x4101,  # immediately above 2.5
+        ),
+    }
+
     rounded: ClassVar[dict[str, tuple[int, ...]]] = {
-        # Float to integer. With the +-2.5 edges, each pair of rounding modes gives a different
-        # result or flags for at least one value, for signed and unsigned destinations.
+        # Float to integer: fractional values and ties near saturation.
         "S_I": (
             0x3FE00000,  # 1.75
             0xBF000000,  # -0.5 (rounds to -1 in rdn and rmm: invalid for unsigned)
