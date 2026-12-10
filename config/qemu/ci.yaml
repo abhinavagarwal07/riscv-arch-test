@@ -183,9 +183,6 @@ exclude_extensions:
   - Smnpm_S_sv48_pmm11_sweep
   - Smnpm_S_sv57_pmm10_sweep
   - Smnpm_S_sv57_pmm11_sweep
-  # Selected only on qemu-rv64-mu, where U-mode CBOs raise illegal-instruction without S-mode because QEMU also
-  # requires senvcfg (https://gitlab.com/qemu-project/qemu/-/work_items/4596).
-  - Smnpm_U
   # Zicfiss_U, Zicfiss_S, Zicfiss_Sm excluded due to QEMU bugs:
   #  1. sspopchk raises a software-check exception where a store/AMO access fault must take priority
   #     (https://gitlab.com/qemu-project/qemu/-/work_items/4379)
@@ -245,19 +242,57 @@ config_exclude_extensions:
     # mstateen0 writes clear mstateen0h.ENVCFG (https://gitlab.com/qemu-project/qemu/-/issues/4611).
     - Zicfilp_S
     - Zicfilp_U
+  qemu-rv32-mu:
+    # mstatus fields for absent modes accept writes (https://gitlab.com/qemu-project/qemu/-/work_items/4456).
+    - Sm_xret
+    # SIE and SPIE are writable without S-mode (https://gitlab.com/qemu-project/qemu/-/work_items/4994).
+    - Interrupts_Sm_trigger_M-
+    - Interrupts_Sm_trigger_U-
+    # mstatus writes clear mstatush.MPELP (https://gitlab.com/qemu-project/qemu/-/work_items/4488).
+    # Writes to mstatush cannot set MPELP (https://gitlab.com/qemu-project/qemu/-/work_items/4220).
+    - Zicfilp_Sm
+    # The handler's mstatus write clears MPELP before MRET (https://gitlab.com/qemu-project/qemu/-/work_items/4488).
+    - Zicfilp_U
+    # U-mode CBOs trap without S-mode (https://gitlab.com/qemu-project/qemu/-/work_items/4596).
+    - Zic64b_Zicboz-
+    - Zicbom-cbo.clean-
+    - Zicbom-cbo.flush-
+    - Zicbom-cbo.inval-
+    - Zicboz-cbo.zero-
+  qemu-rv64-m:
+    # mstatus fields for absent modes are nonzero or writable (https://gitlab.com/qemu-project/qemu/-/work_items/4456).
+    - Sm_xret
+    - Sm_F-
+    - Sm_VF_M-
+    - Sm_V_vset_M-
+    - Sm_mstatus_sd-
+    - Smmpm_mprv-
+    # SIE and SPIE are writable without S-mode (https://gitlab.com/qemu-project/qemu/-/work_items/4994).
+    - Interrupts_Sm_trigger_M-
   qemu-rv64-max:
     # QEMU accepts sstatus.UXL=1 on RV64. Sail models only UXL=2
     # (https://github.com/riscv/sail-riscv/issues/1150).
     - S-
-# qemu-rv32-mu, qemu-rv64-mu: U-mode cbo.zero/clean/flush/inval raise illegal-instruction without S-mode
-#   because check_zicbo_envcfg() also requires senvcfg, which does not exist
-#   (https://gitlab.com/qemu-project/qemu/-/work_items/4596)
-# qemu-rv64-m, qemu-rv64-mu: mstatus.SXL/UXL read as 64-bit when S/U are not implemented
-#   (https://gitlab.com/qemu-project/qemu/-/work_items/4456)
-exclude_configs:
-  - qemu-rv32-mu
-  - qemu-rv64-m
-  - qemu-rv64-mu
+  qemu-rv64-mu:
+    # mstatus fields for absent S-mode are nonzero or writable (https://gitlab.com/qemu-project/qemu/-/work_items/4456).
+    - Sm_xret
+    - Sm_F-
+    - Sm_VF_M-
+    - Sm_V_vset_M-
+    - Sm_mstatus_sd-
+    - U_F-
+    - U_VF_U-
+    - U_V_vset_U-
+    # SIE and SPIE are writable without S-mode (https://gitlab.com/qemu-project/qemu/-/work_items/4994).
+    - Interrupts_Sm_trigger_M-
+    - Interrupts_Sm_trigger_U-
+    # U-mode CBOs trap without S-mode (https://gitlab.com/qemu-project/qemu/-/work_items/4596).
+    - Zic64b_Zicboz-
+    - Zicbom-cbo.clean-
+    - Zicbom-cbo.flush-
+    - Zicbom-cbo.inval-
+    - Zicboz-cbo.zero-
+    - Smnpm_U
 install_script: ".github/scripts/install-qemu.sh"
 apt_packages: "libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev ninja-build"
 shards: 1
@@ -265,3 +300,6 @@ config_shards:
   qemu-rv64-max: 2
   qemu-rv32-max: 2
   qemu-rv32-m: 2
+  qemu-rv32-mu: 2
+  qemu-rv64-m: 2
+  qemu-rv64-mu: 2
