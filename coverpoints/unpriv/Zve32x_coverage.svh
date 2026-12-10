@@ -23576,6 +23576,23 @@ covergroup Zve32x_vloxseg2ei32_v_sew8_cg with function sample(ins_t ins);
     }
 
     //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
     //////////////////////////////////////////////////////////////////////////////////
 
@@ -23735,6 +23752,23 @@ covergroup Zve32x_vloxseg2ei32_v_sew16_cg with function sample(ins_t ins);
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
     //////////////////////////////////////////////////////////////////////////////////
 
@@ -23891,6 +23925,23 @@ covergroup Zve32x_vloxseg2ei32_v_sew32_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
@@ -59656,6 +59707,23 @@ covergroup Zve32x_vluxseg2ei32_v_sew8_cg with function sample(ins_t ins);
         bins count[]  = {1};
     }
 
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
         bins zero           = {mask_zero            };
@@ -59805,6 +59873,23 @@ covergroup Zve32x_vluxseg2ei32_v_sew16_cg with function sample(ins_t ins);
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
 
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
         bins zero           = {mask_zero            };
@@ -59952,6 +60037,23 @@ covergroup Zve32x_vluxseg2ei32_v_sew32_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
@@ -147567,6 +147669,23 @@ covergroup Zve32x_vsoxei32_v_sew8_cg with function sample(ins_t ins);
     }
 
     //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
     //////////////////////////////////////////////////////////////////////////////////
 
@@ -147698,6 +147817,23 @@ covergroup Zve32x_vsoxei32_v_sew16_cg with function sample(ins_t ins);
         // Number of times instruction is executed
         bins count[]  = {1};
     }
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
@@ -147840,6 +147976,23 @@ covergroup Zve32x_vsoxei32_v_sew32_cg with function sample(ins_t ins);
         // Number of times instruction is executed
         bins count[]  = {1};
     }
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
@@ -148864,6 +149017,23 @@ covergroup Zve32x_vsoxseg2ei32_v_sew8_cg with function sample(ins_t ins);
     }
 
     //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
     //////////////////////////////////////////////////////////////////////////////////
 
@@ -149021,6 +149191,23 @@ covergroup Zve32x_vsoxseg2ei32_v_sew16_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
@@ -149189,6 +149376,23 @@ covergroup Zve32x_vsoxseg2ei32_v_sew32_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////////////////////
     // cp_custom_ordered_index_overlap
@@ -184121,6 +184325,23 @@ covergroup Zve32x_vsuxei32_v_sew8_cg with function sample(ins_t ins);
         bins count[]  = {1};
     }
 
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
         bins zero           = {mask_zero            };
@@ -184243,6 +184464,23 @@ covergroup Zve32x_vsuxei32_v_sew16_cg with function sample(ins_t ins);
         // Number of times instruction is executed
         bins count[]  = {1};
     }
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
@@ -184375,6 +184613,23 @@ covergroup Zve32x_vsuxei32_v_sew32_cg with function sample(ins_t ins);
         // Number of times instruction is executed
         bins count[]  = {1};
     }
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
@@ -185328,6 +185583,23 @@ covergroup Zve32x_vsuxseg2ei32_v_sew8_cg with function sample(ins_t ins);
         bins count[]  = {1};
     }
 
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
+
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
         bins zero           = {mask_zero            };
@@ -185476,6 +185748,23 @@ covergroup Zve32x_vsuxseg2ei32_v_sew16_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
@@ -185634,6 +185923,23 @@ covergroup Zve32x_vsuxseg2ei32_v_sew32_cg with function sample(ins_t ins);
     cp_custom_indexed_emul_data_only: cross std_vec, nf_lmul_at_boundary;
 
     //// end cp_custom_indexed_emul_data_only////////////////////////////////////////////////
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // cp_custom_ls_indexed_wraparound_eew32
+    //////////////////////////////////////////////////////////////////////////////////
+
+    `ifdef UDB_MXLEN_32
+        indexed_address_wraparound: coverpoint
+            ({1'b0, ins.current.rs1_val[31:0]} +
+             {1'b0, 32'(get_vr_element_zero_eew(ins.hart, ins.issue, ins.current.vs2_val, 32))} >
+             33'hFFFFFFFF) iff (ins.current.insn[25] == 1'b1) {
+            bins carry = {1'b1};
+        }
+
+        cp_custom_ls_indexed_wraparound_eew32: cross std_vec, indexed_address_wraparound;
+    `endif
+
+    //// end cp_custom_ls_indexed_wraparound_eew32 ////////////////////////////////////
 
     cp_masking_edges : coverpoint mask_edges_check(ins.hart, ins.issue, ins.prev.v_wdata[0])  iff (ins.trap == 0 & ins.current.vm == 0)  {
         // Edges values of v0 (vector mask register)
