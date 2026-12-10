@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=testplan.schema.json
+# SPDX-License-Identifier: Apache-2.0
+suite: Za128rs
+notes: "These probes exercise the upper size bound through SC behavior."
+coverpoints:
+  - name: cp_za128rs
+    goal: An SC 128 bytes from the LR address fails
+    description: "Pair each word in the first 128 bytes of scratch with the word 128 bytes higher. Execute lr.w and sc.w in both address directions. Initialize the SC target with the complement of the SC data and read it back after SC."
+    expectation: "rd matches the reference model (failure code 1) and the canary is unchanged."
+    bins: "32 LR offsets x {SC 128 bytes higher, SC 128 bytes lower}"
+  - name: cp_za128rs_d
+    goal: An sc.d 128 bytes from the lr.d address fails on RV64
+    description: "Use the same address pairs and canary check with doublewords."
+    expectation: "rd matches the reference model (failure code 1) and the doubleword canary is unchanged."
+    bins: "16 LR offsets x {SC 128 bytes higher, SC 128 bytes lower}"

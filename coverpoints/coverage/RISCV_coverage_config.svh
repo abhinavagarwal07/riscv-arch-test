@@ -176,6 +176,9 @@
 `ifdef V_COVERAGE
   `include "V_coverage.svh"
 `endif
+`ifdef ZA128RS_COVERAGE
+  `include "Za128rs_coverage.svh"
+`endif
 `ifdef ZA64RS_COVERAGE
   `include "Za64rs_coverage.svh"
 `endif
