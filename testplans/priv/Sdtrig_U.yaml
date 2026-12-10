@@ -271,6 +271,16 @@ coverpoints:
       - Sdtrig_mcontrol6_store
       - Sdtrig_mcontrol6_load
     notes: "comments on test results: Exceptions when XSL = 2 or 1 when tdata2 = scratch"
+  - name: cp_mcontrol6_load_store_adr_byte
+    description: |-
+      Set tdata2 to scratch and arm a load or store trigger with match=0, select=0 and size=0.
+      Read back tselect, tdata1 and tdata2. If the settings were accepted, execute LB or SB at scratch + 1.
+      Record whether trigger setup was accepted and the trap count after each case.
+    expectation: The disjoint byte access completes without a breakpoint.
+    bins: NTRIG * up to 2 supported access types
+    rules:
+      - Sdtrig_mcontrol6_select_address
+      - Sdtrig_mcontrol6_match_equal
   - name: cp_mcontrol6_execute_data
     description: |-
       tdata2 = {addi x0, x1, 0 opcode (0x00008013)/0x2}

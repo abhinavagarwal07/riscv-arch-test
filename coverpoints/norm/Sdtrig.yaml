@@ -1237,6 +1237,7 @@ normative_rule_definitions:
       [
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_execute_adr",
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_load_store_adr",
+        "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_load_store_adr_byte",
       ]
 
   # There is exactly one compare value and it contains the data value loaded or
@@ -1383,6 +1384,7 @@ normative_rule_definitions:
     coverpoint:
       [
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_match",
+        "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_load_store_adr_byte",
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_match_size_store",
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_match_size_load",
         "Sdtrig_Sm_mcontrol6_cg/cp_mcontrol6_match_size_execute",

@@ -470,6 +470,13 @@
         `define SDTRIG_EXEC_ADR_SIZE
     `endif
 `endif
+`ifdef UDB_TDATA2_IMPLEMENTED
+    `ifdef UDB_SDTRIG_MCONTROL6_LOAD_WRITABLE
+        `define SDTRIG_BYTE_ADDRESS_ACCESS
+    `elsif UDB_SDTRIG_MCONTROL6_STORE_WRITABLE
+        `define SDTRIG_BYTE_ADDRESS_ACCESS
+    `endif
+`endif
 // cp_mcontrol6_match_size_*: select = 1 triggers on stores, loads (any data size) and execution (sizes 2 and 3)
 `ifdef UDB_SDTRIG_MCONTROL6_SELECT_WRITABLE
     `ifdef SDTRIG_SIZE_DATA
