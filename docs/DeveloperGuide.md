@@ -845,6 +845,10 @@ exclude_extensions: # Extensions to skip (optional), one per line
   # Why Ext1 fails, with a link to the bug report
   - Ext1
   - Ext2
+config_exclude_extensions: # Additional exclusions keyed by config directory name (optional)
+  sim-rv32-max:
+    # Why Ext3 fails on sim-rv32-max, with a link to the bug report
+    - Ext3
 apt_packages: "libfoo libbar" # apt packages needed at runtime (optional)
 install_script: ".github/scripts/install-<sim>.sh" # Build script, skipped on cache hit (optional)
 setup_script: ".github/scripts/setup-<sim>.sh" # Setup script, always run before running tests
@@ -854,6 +858,14 @@ Field details:
 
 - **`ci_enabled`**: Controls whether configs under this group appear in the CI matrix. Defaults to `true` if omitted.
 - **`exclude_extensions`**: YAML list of extensions to exclude when running this simulator's tests in CI, one per line, with a comment just above each entry (or group of entries) saying why it fails and linking the bug report. Use for known failures with the simulator so CI passes until bugs are resolved upstream. One entry per line keeps PRs that add or remove different exclusions from conflicting. `.github/scripts/ci_config.py --exclusions config/<sim>/ci.yaml` prints the list as the comma-separated string that `EXCLUDE_EXTENSIONS` takes, e.g. `make EXCLUDE_EXTENSIONS="$(.github/scripts/ci_config.py --exclusions config/qemu/ci.yaml)" qemu`. An entry can also name a group of tests within a suite: it excludes every test whose file name starts with the entry followed by `_` or `-`, so `Sm_mcsr_walk` excludes `Sm_mcsr_walk-00.S` through `Sm_mcsr_walk-11.S` and `I-add` excludes `I-add-00.S`. An entry ending in `-` matches only that group, not longer groups that extend its name: `S_scsr-` excludes `S_scsr-00.S` but not `S_scsr_addr-00.S`, and `S-` excludes the unnamed group `S-00.S` but not `S_F-00.S`. Exclude only the groups that fail, so the rest of the suite still runs.
+- **`config_exclude_extensions`**: Additional exclusions by config directory name, using the same list format. Regression matrix jobs combine these with the shared exclusions for sharding and ELF builds.
 - **`apt_packages`**: Space-separated list of apt packages required to run the simulator. These are installed unconditionally (even on cache hit).
 - **`install_script`**: Path to a shell script that builds and installs the simulator. Receives the install directory as its first argument. The built simulator is cached — the script only runs on cache miss. The cache key is derived from the script's content hash, so updating the script (e.g., bumping a version) automatically invalidates the cache.
 - **`setup_script`**: Path to a shell script that sets up the simulator environment. This script is always run before running tests.
+
+Pass a config name to `ci_config.py --exclusions` to reproduce its CI exclusions locally. With no name, the command prints the shared list and warns on stderr if config-specific exclusions exist. Use a fresh `WORKDIR` to avoid running ELFs from an earlier build.
+
+```sh
+exclusions="$(.github/scripts/ci_config.py --exclusions config/qemu/ci.yaml qemu-rv64-max)" &&
+  make qemu-rv64-max WORKDIR="$(mktemp -d)" EXCLUDE_EXTENSIONS="$exclusions"
+```
