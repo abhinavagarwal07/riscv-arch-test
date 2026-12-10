@@ -16,7 +16,7 @@
 ##### END_TEST_CONFIG #####
 
 // Define the size of the signature region
-#define SIGUPD_COUNT 546
+#define SIGUPD_COUNT 586
 
 // Extra defines (if needed) to enable trap handlers, fpu, vector, etc.
 
@@ -2531,6 +2531,206 @@ Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rup:
   # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
   RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rup_str)
 
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b7ff, frm = rdn)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f11) # load fs1: f11 = 0xb7ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn:
+  fcvt.wu.h x18, f11, rdn # perform operation
+  # Check if x18 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x18, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b7ff, frm = rmm)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f21) # load fs1: f21 = 0xb7ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm:
+  fcvt.wu.h x22, f21, rmm # perform operation
+  # Check if x22 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x22, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b7ff, frm = rne)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f23) # load fs1: f23 = 0xb7ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne:
+  fcvt.wu.h x15, f23, rne # perform operation
+  # Check if x15 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x15, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b7ff, frm = rtz)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f1) # load fs1: f1 = 0xb7ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz:
+  fcvt.wu.h x31, f1, rtz # perform operation
+  # Check if x31 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x31, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b7ff, frm = rup)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f2) # load fs1: f2 = 0xb7ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup:
+  fcvt.wu.h x18, f2, rup # perform operation
+  # Check if x18 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x18, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b801, frm = rdn)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f2) # load fs1: f2 = 0xb801
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn:
+  fcvt.wu.h x27, f2, rdn # perform operation
+  # Check if x27 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x27, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b801, frm = rmm)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f9) # load fs1: f9 = 0xb801
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm:
+  fcvt.wu.h x16, f9, rmm # perform operation
+  # Check if x16 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x16, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b801, frm = rne)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f11) # load fs1: f11 = 0xb801
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne:
+  fcvt.wu.h x13, f11, rne # perform operation
+  # Check if x13 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x13, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b801, frm = rtz)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f26) # load fs1: f26 = 0xb801
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz:
+  fcvt.wu.h x3, f26, rtz # perform operation
+  # Check if x3 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x3, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x0000b801, frm = rup)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f22) # load fs1: f22 = 0xb801
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup:
+  fcvt.wu.h x13, f22, rup # perform operation
+  # Check if x13 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x13, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x000040ff, frm = rdn)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f8) # load fs1: f8 = 0x40ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn:
+  fcvt.wu.h x10, f8, rdn # perform operation
+  # Check if x10 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x10, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x000040ff, frm = rmm)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f9) # load fs1: f9 = 0x40ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm:
+  fcvt.wu.h x11, f9, rmm # perform operation
+  # Check if x11 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x11, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x000040ff, frm = rne)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f6) # load fs1: f6 = 0x40ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne:
+  fcvt.wu.h x9, f6, rne # perform operation
+  # Check if x9 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x9, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x000040ff, frm = rtz)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f31) # load fs1: f31 = 0x40ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz:
+  fcvt.wu.h x27, f31, rtz # perform operation
+  # Check if x27 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x27, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x000040ff, frm = rup)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f23) # load fs1: f23 = 0x40ff
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup:
+  fcvt.wu.h x18, f23, rup # perform operation
+  # Check if x18 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x18, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x00004101, frm = rdn)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f10) # load fs1: f10 = 0x4101
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn:
+  fcvt.wu.h x16, f10, rdn # perform operation
+  # Check if x16 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x16, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x00004101, frm = rmm)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f30) # load fs1: f30 = 0x4101
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm:
+  fcvt.wu.h x14, f30, rmm # perform operation
+  # Check if x14 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x14, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x00004101, frm = rne)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f10) # load fs1: f10 = 0x4101
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne:
+  fcvt.wu.h x20, f10, rne # perform operation
+  # Check if x20 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x20, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x00004101, frm = rtz)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f2) # load fs1: f2 = 0x4101
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz:
+  fcvt.wu.h x29, f2, rtz # perform operation
+  # Check if x29 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x29, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz_str)
+
+# Testcase cp_fs1_cvt_edges_frm_H_I (Test source fs1 value = 0x00004101, frm = rup)
+  RVTEST_TESTDATA_LOAD_FLOAT_HALF(x24, f19) # load fs1: f19 = 0x4101
+  fsflagsi 0b00000 # clear all fflags
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup:
+  fcvt.wu.h x16, f19, rup # perform operation
+  # Check if x16 contains the expected result. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD(x1, x8, x7, x16, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup_str)
+  # Check fflags. x1 is the signature ptr, x8 is the link ptr, x7 is a temp reg.
+  RVTEST_SIGUPD_FFLAGS(x1, x8, x7, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup, Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup_str)
+
 /////////////////////////////////
 // cp_frm_2
 /////////////////////////////////
@@ -3071,6 +3271,26 @@ RVTEST_DATA_BEGIN
 .word 0x0000b800
 .word 0x0000b800
 .word 0x0000b800
+.word 0x0000b7ff
+.word 0x0000b7ff
+.word 0x0000b7ff
+.word 0x0000b7ff
+.word 0x0000b7ff
+.word 0x0000b801
+.word 0x0000b801
+.word 0x0000b801
+.word 0x0000b801
+.word 0x0000b801
+.word 0x000040ff
+.word 0x000040ff
+.word 0x000040ff
+.word 0x000040ff
+.word 0x000040ff
+.word 0x00004101
+.word 0x00004101
+.word 0x00004101
+.word 0x00004101
+.word 0x00004101
 .word 0x84ec1aab
 .word 0xf5523c30
 .word 0x302ebbd0
@@ -3341,32 +3561,52 @@ Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rmm_str: .string "\"test: 239;
 Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rne_str: .string "\"test: 240; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb800_rne\""
 Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rtz_str: .string "\"test: 241; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb800_rtz\""
 Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb800_rup_str: .string "\"test: 242; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb800_rup\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_bdyn_str: .string "\"test: 243; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: bdyn\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_brdn_str: .string "\"test: 244; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brdn\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_brmm_str: .string "\"test: 245; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brmm\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_brne_str: .string "\"test: 246; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brne\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_brtz_str: .string "\"test: 247; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brtz\""
-Zfh_fcvt_wu_h_cg_cp_frm_2_brup_str: .string "\"test: 248; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brup\""
-Zfh_fcvt_wu_h_cg_cp_csr_fflags_vn_b10001_str: .string "\"test: 249; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_fflags_vn; bin: b10001\""
-Zfh_fcvt_wu_h_cg_cp_csr_frm_rne_str: .string "\"test: 250; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rne\""
-Zfh_fcvt_wu_h_cg_cp_csr_frm_rtz_str: .string "\"test: 251; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rtz\""
-Zfh_fcvt_wu_h_cg_cp_csr_frm_rdn_str: .string "\"test: 252; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rdn\""
-Zfh_fcvt_wu_h_cg_cp_csr_frm_rup_str: .string "\"test: 253; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rup\""
-Zfh_fcvt_wu_h_cg_cp_csr_frm_rmm_str: .string "\"test: 254; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rmm\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x0_str: .string "\"test: 255; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x0\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfffe8000_str: .string "\"test: 256; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfffe8000\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x7fff3c00_str: .string "\"test: 257; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x7fff3c00\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xbeefbc00_str: .string "\"test: 258; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xbeefbc00\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfeff0400_str: .string "\"test: 259; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfeff0400\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfff8400_str: .string "\"test: 260; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfff8400\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xefff7bff_str: .string "\"test: 261; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xefff7bff\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xc0defbff_str: .string "\"test: 262; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xc0defbff\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x4f1a7c00_str: .string "\"test: 263; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x4f1a7c00\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xffffc00_str: .string "\"test: 264; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xffffc00\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xffef7e00_str: .string "\"test: 265; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xffef7e00\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfeef7fff_str: .string "\"test: 266; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfeef7fff\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xa1b27c01_str: .string "\"test: 267; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xa1b27c01\""
-Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x4fd77dff_str: .string "\"test: 268; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x4fd77dff\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rdn_str: .string "\"test: 243; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb7ff_rdn\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rmm_str: .string "\"test: 244; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb7ff_rmm\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rne_str: .string "\"test: 245; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb7ff_rne\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rtz_str: .string "\"test: 246; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb7ff_rtz\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb7ff_rup_str: .string "\"test: 247; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb7ff_rup\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rdn_str: .string "\"test: 248; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb801_rdn\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rmm_str: .string "\"test: 249; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb801_rmm\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rne_str: .string "\"test: 250; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb801_rne\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rtz_str: .string "\"test: 251; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb801_rtz\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0xb801_rup_str: .string "\"test: 252; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0xb801_rup\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rdn_str: .string "\"test: 253; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x40ff_rdn\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rmm_str: .string "\"test: 254; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x40ff_rmm\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rne_str: .string "\"test: 255; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x40ff_rne\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rtz_str: .string "\"test: 256; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x40ff_rtz\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x40ff_rup_str: .string "\"test: 257; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x40ff_rup\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rdn_str: .string "\"test: 258; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x4101_rdn\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rmm_str: .string "\"test: 259; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x4101_rmm\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rne_str: .string "\"test: 260; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x4101_rne\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rtz_str: .string "\"test: 261; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x4101_rtz\""
+Zfh_fcvt_wu_h_cg_cp_fs1_cvt_edges_frm_H_I_b0x4101_rup_str: .string "\"test: 262; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_cvt_edges_frm_H_I; bin: b0x4101_rup\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_bdyn_str: .string "\"test: 263; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: bdyn\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_brdn_str: .string "\"test: 264; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brdn\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_brmm_str: .string "\"test: 265; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brmm\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_brne_str: .string "\"test: 266; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brne\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_brtz_str: .string "\"test: 267; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brtz\""
+Zfh_fcvt_wu_h_cg_cp_frm_2_brup_str: .string "\"test: 268; cg: Zfh_fcvt.wu.h_cg; cp: cp_frm_2; bin: brup\""
+Zfh_fcvt_wu_h_cg_cp_csr_fflags_vn_b10001_str: .string "\"test: 269; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_fflags_vn; bin: b10001\""
+Zfh_fcvt_wu_h_cg_cp_csr_frm_rne_str: .string "\"test: 270; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rne\""
+Zfh_fcvt_wu_h_cg_cp_csr_frm_rtz_str: .string "\"test: 271; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rtz\""
+Zfh_fcvt_wu_h_cg_cp_csr_frm_rdn_str: .string "\"test: 272; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rdn\""
+Zfh_fcvt_wu_h_cg_cp_csr_frm_rup_str: .string "\"test: 273; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rup\""
+Zfh_fcvt_wu_h_cg_cp_csr_frm_rmm_str: .string "\"test: 274; cg: Zfh_fcvt.wu.h_cg; cp: cp_csr_frm; bin: rmm\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x0_str: .string "\"test: 275; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x0\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfffe8000_str: .string "\"test: 276; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfffe8000\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x7fff3c00_str: .string "\"test: 277; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x7fff3c00\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xbeefbc00_str: .string "\"test: 278; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xbeefbc00\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfeff0400_str: .string "\"test: 279; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfeff0400\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfff8400_str: .string "\"test: 280; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfff8400\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xefff7bff_str: .string "\"test: 281; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xefff7bff\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xc0defbff_str: .string "\"test: 282; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xc0defbff\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x4f1a7c00_str: .string "\"test: 283; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x4f1a7c00\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xffffc00_str: .string "\"test: 284; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xffffc00\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xffef7e00_str: .string "\"test: 285; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xffef7e00\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xfeef7fff_str: .string "\"test: 286; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xfeef7fff\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0xa1b27c01_str: .string "\"test: 287; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0xa1b27c01\""
+Zfh_fcvt_wu_h_cg_cp_fs1_badNB_S_H_b0x4fd77dff_str: .string "\"test: 288; cg: Zfh_fcvt.wu.h_cg; cp: cp_fs1_badNB_S_H; bin: b0x4fd77dff\""
 
 // End of test data section and model specific data
 RVTEST_DATA_END

@@ -26,7 +26,10 @@ def _cvt_cases(prefix: str, coverpoint: str) -> tuple[str, list[tuple[int, str |
     if key not in CONVERSION_EDGES.rounded and key not in CONVERSION_EDGES.exact:
         raise ValueError(f"Unknown conversion edge variant {key!r} in {coverpoint}")
     frm_modes = STATIC_FRM_MODES if cross_frm else (None,)
-    rounded = [(val, frm) for val in CONVERSION_EDGES.rounded.get(key, ()) for frm in frm_modes]
+    values = CONVERSION_EDGES.rounded.get(key, ())
+    if cross_frm:
+        values += CONVERSION_EDGES.tie_neighbors.get(key, ())
+    rounded = [(val, frm) for val in values for frm in frm_modes]
     exact = [(val, None) for val in CONVERSION_EDGES.exact.get(key, ())]
     return key, rounded + exact
 

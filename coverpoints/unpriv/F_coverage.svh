@@ -417,6 +417,10 @@ covergroup F_fcvt_w_s_cg with function sample(ins_t ins);
         // FS1 fractional values (the integer result depends on the rounding mode)
         bins pos1p75                  = {32'h3fe00000};
         bins neg0p5                   = {32'hbf000000};
+        bins neg0p5_above             = {32'hbeffffff};
+        bins neg0p5_below             = {32'hbf000001};
+        bins pos2p5_below             = {32'h401fffff};
+        bins pos2p5_above             = {32'h40200001};
     }
 
     cp_fs1_cvt_exact_S_I : coverpoint unsigned'(ins.current.fs1_val[31:0])  iff (ins.trap == 0 )  {
@@ -519,6 +523,10 @@ covergroup F_fcvt_wu_s_cg with function sample(ins_t ins);
         // FS1 fractional values (the integer result depends on the rounding mode)
         bins pos1p75                  = {32'h3fe00000};
         bins neg0p5                   = {32'hbf000000};
+        bins neg0p5_above             = {32'hbeffffff};
+        bins neg0p5_below             = {32'hbf000001};
+        bins pos2p5_below             = {32'h401fffff};
+        bins pos2p5_above             = {32'h40200001};
     }
 
     cp_fs1_cvt_exact_S_I : coverpoint unsigned'(ins.current.fs1_val[31:0])  iff (ins.trap == 0 )  {
@@ -2759,6 +2767,10 @@ covergroup F_fcvt_l_s_cg with function sample(ins_t ins);
         // FS1 fractional values (the integer result depends on the rounding mode)
         bins pos1p75                  = {32'h3fe00000};
         bins neg0p5                   = {32'hbf000000};
+        bins neg0p5_above             = {32'hbeffffff};
+        bins neg0p5_below             = {32'hbf000001};
+        bins pos2p5_below             = {32'h401fffff};
+        bins pos2p5_above             = {32'h40200001};
     }
 
     cp_fs1_cvt_exact_S_I : coverpoint unsigned'(ins.current.fs1_val[31:0])  iff (ins.trap == 0 )  {
@@ -2861,6 +2873,10 @@ covergroup F_fcvt_lu_s_cg with function sample(ins_t ins);
         // FS1 fractional values (the integer result depends on the rounding mode)
         bins pos1p75                  = {32'h3fe00000};
         bins neg0p5                   = {32'hbf000000};
+        bins neg0p5_above             = {32'hbeffffff};
+        bins neg0p5_below             = {32'hbf000001};
+        bins pos2p5_below             = {32'h401fffff};
+        bins pos2p5_above             = {32'h40200001};
     }
 
     cp_fs1_cvt_exact_S_I : coverpoint unsigned'(ins.current.fs1_val[31:0])  iff (ins.trap == 0 )  {
