@@ -230,6 +230,10 @@
         `cover_info("//      V - Enabled");
         `include "V_coverage_init.svh"
     `endif
+    `ifdef COVER_ZA128RS
+        `cover_info("//      Za128rs - Enabled");
+        `include "Za128rs_coverage_init.svh"
+    `endif
     `ifdef COVER_ZA64RS
         `cover_info("//      Za64rs - Enabled");
         `include "Za64rs_coverage_init.svh"

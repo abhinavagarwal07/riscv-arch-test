@@ -175,6 +175,9 @@
     `ifdef COVER_V
         v_sample(hart, issue, ins);
     `endif
+    `ifdef COVER_ZA128RS
+        za128rs_sample(hart, issue, ins);
+    `endif
     `ifdef COVER_ZA64RS
         za64rs_sample(hart, issue, ins);
     `endif

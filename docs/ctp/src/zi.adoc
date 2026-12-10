@@ -236,9 +236,11 @@ include::{testplansdir}/Zicbop.adoc[]
 
 include::norm/Zicbop_norm_rules.adoc[]
 
-==== Za64rs Max 64B Reservation Set
+==== Za64rs and Za128rs Reservation-Set Bounds
 
 include::{testplansdir}/priv/Za64rs.adoc[]
+
+include::{testplansdir}/priv/Za128rs.adoc[]
 
 include::norm/Za64rs_norm_rules.adoc[]
 
